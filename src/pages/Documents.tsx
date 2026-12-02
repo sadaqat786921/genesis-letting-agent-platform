@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FileText, FileCheck2, Receipt, Download, FolderOpen, ScrollText } from 'lucide-react';
+import { WelcomeCard } from '../welcome';
 import { useStore, useLookups, money } from '../store';
 import { parseDate } from '../data';
 import { Btn, Card, Chip, Empty, Kpi, FilterBar, applyFlt, useFlt, yearsOf, When } from '../ui';
@@ -27,6 +28,7 @@ export function Documents() {
   const n = (k: Kind) => docs.filter(d => d.kind === k).length;
   return <>
     <PageHeader crumbs={crumbsFor('documents', s.go)} title="Documents" />
+    <WelcomeCard />
     <div className="grid g4">
       <Kpi icon={<FileCheck2 size={18} />} tone="ok" label="Certificates" value={n('Certificate')} caption="from safety checks LSP did" onClick={() => setF({ ...f, type: 'Certificate' })} active={f.type === 'Certificate'} />
       <Kpi icon={<FileText size={18} />} tone="brand" label="Job reports" value={n('Job report')} caption="with photo proof" onClick={() => setF({ ...f, type: 'Job report' })} active={f.type === 'Job report'} />

@@ -59,3 +59,6 @@ Agent steps (`STEPS` in `lib.tsx`): Requested → Quote sent → **You accept** 
 - `Messages.tsx`: conversation with LSP and **Requests** (billing details, payment terms, order numbers, stop work at a home, close the account) with LSP's answers.
 - `Activity.tsx`; `Account.tsx` (**Account & Team**): agency details, billing (request to change), "Order number on every job" setting, **team** (invite, role Admin / Property manager / Accounts, which emails each person gets, resend, remove), sign-in and security, terms and data.
 - `lib.tsx`: status wording (`jobView`, `quoteView`, `invoiceView`), money (`balanceOf`, `statementRows`, `homeShare`), the LSP paper template (`DocSheet`, `QuoteSheet`), invoice / card / bank / job report / statement pop-ups, `AskModal`, `DemoAnswer`.
+
+## Welcome pack (`src/welcome.tsx`)
+- LSP's client pack (set in Company Admin › Welcome packs) arrives with the login email and is kept here. Home shows a one-line **"Your welcome pack is ready"** bar until it is confirmed; **Documents** has a **Welcome pack** card (every file with View, sent and confirmed dates). Confirm in a pop-up with the tick "I have received and read my welcome pack" (date and time recorded, kept in sessionStorage `genesis-welcome-pack`).

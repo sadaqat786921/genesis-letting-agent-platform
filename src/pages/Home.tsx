@@ -1,4 +1,5 @@
 import { Wrench, MessageSquare, Receipt, TriangleAlert, Clock, CalendarDays, ArrowRight, Home as HomeIcon, FileText, Phone, Plus, CheckCircle2 } from 'lucide-react';
+import { WelcomeBar } from '../welcome';
 import { useStore, useLookups, money } from '../store';
 import { daysFrom, ME_NAME, LSP_PHONE } from '../data';
 import { Btn, Card, Chip, Kpi, Note, Empty } from '../ui';
@@ -19,6 +20,7 @@ export default function HomePage() {
   ].sort((a, c) => daysFrom(a.d) - daysFrom(c.d)).slice(0, 5);
   return <>
     <PageHeader title={`Good morning, ${firstName(ME_NAME)}`} action={<div className="flex"><Btn kind="outline" icon={<MessageSquare size={18} />} onClick={() => s.go('messages')}>Message LSP</Btn><Btn icon={<Wrench size={18} />} onClick={() => s.go('jobs', 'new')}>Book a job</Btn></div>} />
+    <WelcomeBar />
     <div className="row">
       <div className="hero grow">
         <div className="col grow" style={{ gap: 14 }}>
